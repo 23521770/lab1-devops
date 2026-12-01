@@ -7,3 +7,7 @@ variable "name" {
   description = "Prefix for security group names"
   type        = string
 }
+
+variable "allowed_ssh_cidr" {
+  type = string
+}

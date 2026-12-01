@@ -12,3 +12,9 @@ variable "key_name" {
   description = "Existing EC2 key pair name"
   type        = string
 }
+
+variable "allowed_ssh_cidr" {
+  description = "Allowed SSH source CIDR"
+  type        = string
+}
+

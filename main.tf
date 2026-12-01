@@ -15,7 +15,7 @@ module "subnet" {
   public_subnet_cidr  = "10.0.1.0/24"
   private_subnet_cidr = "10.0.2.0/24"
 
-  availability_zone = "ap-southeast-1a"
+  availability_zone = "ap-southeast-2a"
 }
 
 # Module 3: Internet Gateway
@@ -52,7 +52,7 @@ module "route_table" {
 ## Module 6: Security-group
 module "security_group" {
   source = "./modules/security-group"
-
+  allowed_ssh_cidr = var.allowed_ssh_cidr
   vpc_id = module.vpc.vpc_id
   name   = "nt548"
 }
@@ -74,3 +74,4 @@ module "ec2" {
     module.route_table
   ]
 }
+
