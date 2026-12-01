@@ -8,7 +8,7 @@ resource "aws_security_group" "public" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["171.250.163.48/32"]
+    cidr_blocks = [var.allowed_ssh_cidr]
   }
 
   egress {
@@ -47,5 +47,12 @@ resource "aws_security_group" "private" {
 
   tags = {
     Name = "${var.name}-private-sg"
+  }
+}
+resource "aws_default_security_group" "default" {
+  vpc_id = var.vpc_id
+
+  tags = {
+    Name = "nt548-default-sg"
   }
 }
